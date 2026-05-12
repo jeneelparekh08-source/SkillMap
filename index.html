@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="phone">
+
+    <!-- SCREEN 1: MY SKILLS -->
+    <div class="screen" id="screen-skills">
+
+      <div class="top-bar">
+        <div>
+          <p class="greeting">Welcome back</p>
+          <h1 class="name">Hi, Jeneel</h1>
+        </div>
+        <div class="avatar">A</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p class="stat-number">8</p>
+          <p class="stat-label">Skills added</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number">3</p>
+          <p class="stat-label">Careers matched</p>
+        </div>
+      </div>
+
+      <p class="section-title">Recent skills</p>
+
+      <div class="skill-list">
+        <div class="skill-card">
+          <div class="skill-row">
+            <div class="skill-info">
+              <span class="dot purple"></span>
+              <span class="skill-name">Python</span>
+            </div>
+            <span class="badge intermediate">Intermediate</span>
+          </div>
+          <p class="skill-date">Added 2 days ago</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-row">
+            <div class="skill-info">
+              <span class="dot green"></span>
+              <span class="skill-name">Public speaking</span>
+            </div>
+            <span class="badge beginner">Beginner</span>
+          </div>
+          <p class="skill-date">Added 5 days ago</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-row">
+            <div class="skill-info">
+              <span class="dot amber"></span>
+              <span class="skill-name">Excel</span>
+            </div>
+            <span class="badge advanced">Advanced</span>
+          </div>
+          <p class="skill-date">Added 1 week ago</p>
+        </div>
+      </div>
+
+      <button class="add-button" onclick="goToAddScreen()">+ Add a new skill</button>
+    </div>
+
+    <!-- SCREEN 2: ADD A SKILL -->
+    <div class="screen hidden" id="screen-add">
+
+      <div class="add-header">
+        <p class="step-text">Step <strong>2</strong> of 4</p>
+        <h1 class="screen-title">Add a skill</h1>
+        <p class="screen-subtitle">Tell us what you've been learning lately</p>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+
+      <p class="field-label">Skill name</p>
+      <input type="text" class="text-input" id="skill-input" placeholder="e.g. Python, Figma, Writing">
+
+      <p class="field-label">Your level</p>
+      <div class="level-group">
+        <div class="level-card" onclick="selectLevel(this)">
+          <p class="level-name">Beginner</p>
+        </div>
+        <div class="level-card selected" onclick="selectLevel(this)">
+          <p class="level-name">Intermediate</p>
+        </div>
+        <div class="level-card" onclick="selectLevel(this)">
+          <p class="level-name">Advanced</p>
+        </div>
+      </div>
+
+      <p class="field-label">Category</p>
+      <div class="tag-group">
+        <span class="tag selected" onclick="selectTag(this)">Technology</span>
+        <span class="tag" onclick="selectTag(this)">Design</span>
+        <span class="tag" onclick="selectTag(this)">Communication</span>
+        <span class="tag" onclick="selectTag(this)">Finance</span>
+      </div>
+
+      <p class="field-label">How did you learn it?</p>
+      <div class="learn-group">
+        <div class="learn-card selected" onclick="selectLearn(this)">
+          <p class="learn-name">Course</p>
+        </div>
+        <div class="learn-card" onclick="selectLearn(this)">
+          <p class="learn-name">Book</p>
+        </div>
+        <div class="learn-card" onclick="selectLearn(this)">
+          <p class="learn-name">Video</p>
+        </div>
+        <div class="learn-card" onclick="selectLearn(this)">
+          <p class="learn-name">Project</p>
+        </div>
+      </div>
+
+      <button class="add-button" onclick="saveSkill()">Save skill</button>
+    </div>
+
+    <!-- SCREEN 3: CAREER MATCH -->
+    <div class="screen hidden" id="screen-careers">
+
+      <div class="add-header">
+        <h1 class="screen-title">Career match</h1>
+        <p class="screen-subtitle">Explore careers by field</p>
+      </div>
+
+      <div class="field-tabs">
+        <div class="field-tab selected" onclick="selectField('Engineering', this)">Engineering</div>
+        <div class="field-tab" onclick="selectField('Finance', this)">Finance</div>
+        <div class="field-tab" onclick="selectField('Fintech', this)">Fintech</div>
+      </div>
+
+      <div class="section-head">
+        <span class="trending-flame">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1.5 C5 3.5 3 5 3 7.5 C3 10 5 12 7 12 C9 12 11 10 11 7.5 C11 6 10 5 9.5 4 C9 5 8.5 5.5 8 5.5 C8 4 7.5 2.5 7 1.5 Z" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span class="section-label">Trending & hot right now</span>
+      </div>
+
+      <div class="career-list" id="trending-careers"></div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-head">
+        <span class="section-label" id="all-careers-label">All careers in engineering</span>
+      </div>
+
+      <div class="career-list" id="all-careers"></div>
+
+      <div class="selected-career-detail" id="career-detail">
+        <div class="match-card">
+          <p class="match-percent">0%</p>
+          <p class="match-label">Match score</p>
+          <p class="match-detail">Tap a career above to see your match</p>
+        </div>
+
+        <p class="field-label">Skills you have</p>
+        <div class="skill-list" id="have-skills"></div>
+
+        <p class="field-label">Skills to learn</p>
+        <div class="skill-list" id="need-skills"></div>
+      </div>
+    </div>
+
+    <!-- CAREER INFO MODAL -->
+    <div class="modal-overlay hidden" id="career-modal" onclick="closeModalIfBackdrop(event)">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-title">Career details</h2>
+          <button class="modal-close" onclick="closeModal()" aria-label="Close">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <line x1="3" y1="3" x2="11" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="11" y1="3" x2="3" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION (fixed at bottom of screen, shared across all 3 screens) -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showScreen('screen-skills', this)">
+      <p class="nav-label">Skills</p>
+    </div>
+    <div class="nav-item" onclick="showScreen('screen-add', this)">
+      <p class="nav-label">Add</p>
+    </div>
+    <div class="nav-item" onclick="showScreen('screen-careers', this)">
+      <p class="nav-label">Careers</p>
+    </div>
+  </div>
+
+  <script>
+    const careersByField = {
+      "Engineering": [
+        { name: "AI / ML engineer", trending: true, skills: ["Python", "Statistics", "Machine learning", "Data visualisation", "SQL"],
+          description: "AI/ML engineers design and build machine learning systems that power smart features in modern apps — from chatbots and recommendation engines to self-driving cars and language models.",
+          responsibilities: ["Train and fine-tune machine learning models", "Build data pipelines to feed those models", "Deploy and monitor models in production", "Collaborate with data scientists and engineers", "Stay current with the latest AI research"],
+          salary: "$145K – $310K", growth: "26% (much faster than avg)", education: "Bachelor's in CS or related field", funFact: "Senior ML engineers at top AI labs often earn over $400K total compensation with equity." },
+        { name: "Cybersecurity engineer", trending: true, skills: ["Networking", "Python", "Linux", "Cryptography", "Risk analysis"],
+          description: "Cybersecurity engineers protect companies and their data from hackers, breaches, and cyber attacks. With cybercrime costing trillions of dollars annually, they're among the most in-demand professionals today.",
+          responsibilities: ["Build secure systems and networks", "Run penetration tests to find vulnerabilities", "Respond to security incidents and breaches", "Train employees on security best practices", "Set up firewalls, monitoring, and encryption"],
+          salary: "$110K – $180K", growth: "32% (much faster than avg)", education: "Bachelor's in CS or cybersecurity", funFact: "There are currently over 700,000 unfilled cybersecurity jobs in the US alone." },
+        { name: "Cloud engineer", trending: true, skills: ["AWS", "Linux", "Networking", "Python", "Git"],
+          description: "Cloud engineers build and maintain the cloud infrastructure (like AWS, Azure, Google Cloud) that powers most modern websites and apps. Almost every company is moving to the cloud, making this skill essential.",
+          responsibilities: ["Design scalable cloud architectures", "Automate deployments and infrastructure", "Manage cloud costs and performance", "Ensure security and reliability", "Migrate legacy systems to the cloud"],
+          salary: "$120K – $200K", growth: "15% (faster than avg)", education: "Bachelor's in CS plus AWS/Azure certification", funFact: "AWS certifications alone can boost a cloud engineer's salary by $15K – $25K per year." },
+        { name: "Robotics engineer", trending: true, skills: ["Python", "C++", "Mechanical design", "Control systems", "Machine learning"],
+          description: "Robotics engineers design physical robots — from factory automation arms to surgical robots, drones, and humanoid robots. This field is exploding as AI gets integrated into physical systems.",
+          responsibilities: ["Design mechanical and electrical components", "Program robot behavior and control logic", "Integrate sensors, cameras, and AI models", "Test and debug robotic systems", "Work in cross-functional engineering teams"],
+          salary: "$95K – $160K", growth: "9% (faster than avg)", education: "Bachelor's or Master's in robotics or mechanical engineering", funFact: "The humanoid robot industry is projected to grow from $2B to $38B by 2035." },
+        { name: "Software developer", trending: false, skills: ["JavaScript", "Python", "Git", "HTML", "CSS"],
+          description: "Software developers build the apps, websites, and software that everyone uses every day. It's the most common entry point into tech and offers tons of variety — from games to banking apps.",
+          responsibilities: ["Write clean, efficient code", "Build features for web or mobile apps", "Debug and fix issues", "Review code from other developers", "Work in agile development teams"],
+          salary: "$90K – $165K", growth: "25% (much faster than avg)", education: "Bachelor's in CS (bootcamps and self-taught also work)", funFact: "Around 38% of professional developers are completely self-taught — no formal CS degree." },
+        { name: "Data analyst", trending: false, skills: ["Python", "SQL", "Excel", "Statistics", "Data visualisation"],
+          description: "Data analysts turn raw data into clear stories and insights that help companies make better decisions. It's an accessible entry into tech and a stepping stone to data science.",
+          responsibilities: ["Clean and prepare data for analysis", "Run statistical analyses to find patterns", "Build dashboards and visual reports", "Present findings to non-technical teams", "Recommend data-driven actions"],
+          salary: "$70K – $130K", growth: "23% (much faster than avg)", education: "Bachelor's in any quantitative field", funFact: "Data analysts who learn Python typically see a 25% salary bump within 2 years." },
+        { name: "DevOps engineer", trending: false, skills: ["Linux", "Docker", "Git", "AWS", "Python"],
+          description: "DevOps engineers bridge the gap between developers and operations, automating how code gets tested, built, and deployed. They keep modern software running smoothly behind the scenes.",
+          responsibilities: ["Build CI/CD pipelines for automated deployments", "Manage infrastructure as code", "Monitor system health and uptime", "Improve developer productivity", "Handle on-call incident response"],
+          salary: "$110K – $180K", growth: "21% (much faster than avg)", education: "Bachelor's in CS plus hands-on experience", funFact: "DevOps engineers are among the most likely tech workers to work fully remote." },
+        { name: "Mobile app developer", trending: false, skills: ["Swift", "Kotlin", "Git", "UI design", "JavaScript"],
+          description: "Mobile app developers build the apps you use on your phone every day — from Instagram and TikTok to banking and games. They specialize in iOS, Android, or cross-platform frameworks.",
+          responsibilities: ["Write app code in Swift, Kotlin, or React Native", "Design responsive mobile UIs", "Optimize for performance and battery life", "Submit apps to App Store and Play Store", "Fix crashes and bugs from user feedback"],
+          salary: "$95K – $160K", growth: "20% (much faster than avg)", education: "Bachelor's in CS or self-taught with strong portfolio", funFact: "There are over 5 million apps in the App Store and Google Play combined." }
+      ],
+      "Finance": [
+        { name: "ESG analyst", trending: true, skills: ["Excel", "Statistics", "Writing", "Financial modeling", "Sustainability"],
+          description: "ESG (Environmental, Social, Governance) analysts evaluate companies based on their sustainability, ethics, and social impact — not just profit. As trillions of dollars flow into ESG investing, this is the hottest finance specialty right now.",
+          responsibilities: ["Research companies' environmental and social practices", "Score companies on ESG criteria", "Write investment recommendations", "Track regulatory changes around climate disclosure", "Engage with corporate management on sustainability"],
+          salary: "$80K – $160K", growth: "12% (faster than avg)", education: "Bachelor's in finance plus ESG certifications", funFact: "Global ESG assets are projected to reach $50 trillion by 2030, more than a third of all assets." },
+        { name: "Private equity analyst", trending: true, skills: ["Financial modeling", "Excel", "Accounting", "Writing", "Statistics"],
+          description: "Private equity analysts evaluate companies for potential acquisition by PE firms. It's one of the most prestigious and well-paid paths in finance, often requiring grueling hours but offering huge upside.",
+          responsibilities: ["Build complex financial models", "Conduct due diligence on target companies", "Analyze industry trends and competitors", "Write investment memos for partners", "Support deal execution and portfolio management"],
+          salary: "$140K – $300K (with bonus)", growth: "8% (steady)", education: "Bachelor's in finance plus 2 years investment banking", funFact: "Top private equity analysts can earn over $500K total comp by age 28." },
+        { name: "Wealth manager", trending: true, skills: ["Public speaking", "Accounting", "Writing", "Excel", "Financial modeling"],
+          description: "Wealth managers advise wealthy individuals and families on how to invest, save taxes, plan for retirement, and pass wealth to the next generation. As baby boomers retire, this field is booming.",
+          responsibilities: ["Build relationships with high-net-worth clients", "Create personalized investment plans", "Coordinate with tax and estate attorneys", "Manage portfolios across multiple asset classes", "Plan for retirement and inheritance"],
+          salary: "$90K – $250K (with commission)", growth: "13% (faster than avg)", education: "Bachelor's plus CFP certification", funFact: "$84 trillion in wealth will transfer between generations in the US by 2045." },
+        { name: "Investment banker", trending: false, skills: ["Financial modeling", "Excel", "Accounting", "Public speaking", "Writing"],
+          description: "Investment bankers help companies raise money (through IPOs, bonds, etc.) and advise on mergers and acquisitions. It's a classic high-status, high-pay finance career — with very long hours.",
+          responsibilities: ["Build financial models and pitch decks", "Advise on M&A and capital raising", "Conduct industry and company research", "Manage client relationships", "Work 80–100 hour weeks as an analyst"],
+          salary: "$150K – $400K (with bonus)", growth: "10% (faster than avg)", education: "Bachelor's from a top university", funFact: "First-year analyst bonuses at top banks often equal or exceed their base salary." },
+        { name: "Financial analyst", trending: false, skills: ["Excel", "Statistics", "Accounting", "Financial modeling", "SQL"],
+          description: "Financial analysts evaluate investments, businesses, and economic trends to help companies and individuals make informed financial decisions. The most common entry-level finance role.",
+          responsibilities: ["Analyze financial statements and ratios", "Build financial models and forecasts", "Track market trends and competitors", "Prepare reports for management", "Recommend investment strategies"],
+          salary: "$70K – $130K", growth: "9% (faster than avg)", education: "Bachelor's in finance, economics, or accounting", funFact: "About 25% of financial analysts eventually earn the CFA charter, which can boost earnings by 30%." },
+        { name: "Accountant", trending: false, skills: ["Accounting", "Excel", "Statistics", "Auditing", "Writing"],
+          description: "Accountants track money flowing in and out of businesses, prepare financial statements, and ensure compliance with tax laws. A stable, in-demand profession with clear career progression.",
+          responsibilities: ["Maintain accurate financial records", "Prepare financial statements", "File tax returns for individuals or businesses", "Audit financial reports for accuracy", "Advise on cost-saving opportunities"],
+          salary: "$60K – $110K", growth: "4% (steady)", education: "Bachelor's in accounting plus CPA license", funFact: "There's a major CPA shortage in the US — the number of new CPAs has dropped 33% since 2016." },
+        { name: "Auditor", trending: false, skills: ["Accounting", "Excel", "Auditing", "Writing", "Statistics"],
+          description: "Auditors verify the accuracy and integrity of a company's financial records. They protect investors and the public by ensuring companies aren't cooking the books.",
+          responsibilities: ["Examine financial statements and records", "Test internal controls and processes", "Identify fraud, errors, or compliance issues", "Write detailed audit reports", "Recommend improvements to financial controls"],
+          salary: "$65K – $120K", growth: "6% (steady)", education: "Bachelor's in accounting plus CPA", funFact: "Top auditors often transition into highly paid roles as company CFOs or compliance officers." },
+        { name: "Corporate finance analyst", trending: false, skills: ["Excel", "Financial modeling", "Accounting", "Statistics", "Writing"],
+          description: "Corporate finance analysts work inside a company (not at a bank), managing budgets, forecasting revenue, and helping leadership make smart financial decisions.",
+          responsibilities: ["Build budgets and revenue forecasts", "Analyze the cost of new projects", "Support strategic planning decisions", "Track financial performance", "Present analyses to executives"],
+          salary: "$75K – $140K", growth: "8% (steady)", education: "Bachelor's in finance or accounting", funFact: "This role offers a great work-life balance compared to investment banking, with similar career exit options." }
+      ],
+      "Fintech": [
+        { name: "Blockchain developer", trending: true, skills: ["Solidity", "JavaScript", "Cryptography", "Git", "Smart contracts"],
+          description: "Blockchain developers build decentralized apps (dApps), smart contracts, and crypto platforms. It's one of the highest-paying developer specializations, but the field is volatile and tied to crypto market cycles.",
+          responsibilities: ["Write smart contracts in Solidity", "Build decentralized applications (dApps)", "Audit code for security vulnerabilities", "Design tokenomics and protocol architecture", "Integrate with crypto wallets and exchanges"],
+          salary: "$120K – $200K", growth: "15% (faster than avg)", education: "Bachelor's in CS plus Solidity training", funFact: "Smart contract auditors can earn $300+ per hour because a single bug can cost millions in lost crypto." },
+        { name: "Quantitative analyst", trending: true, skills: ["Python", "Statistics", "Financial modeling", "SQL", "Machine learning"],
+          description: "Quants use math, statistics, and code to find profitable trading strategies. They work at hedge funds and trading firms, and the top quants are among the highest-paid professionals on Earth.",
+          responsibilities: ["Design statistical trading models", "Backtest strategies on historical data", "Optimize portfolios with mathematical methods", "Manage and mitigate financial risk", "Stay ahead of competing firms with new strategies"],
+          salary: "$150K – $400K (with bonus)", growth: "10% (faster than avg)", education: "Master's or PhD in math, physics, or CS", funFact: "Top hedge fund quants like those at Renaissance Technologies can earn $1M+ annually within 5 years." },
+        { name: "AI risk analyst", trending: true, skills: ["Python", "Statistics", "Risk analysis", "Machine learning", "Writing"],
+          description: "AI risk analysts use machine learning to detect financial fraud, predict credit defaults, and assess investment risk. With AI transforming finance, this role is exploding in demand.",
+          responsibilities: ["Build ML models to detect fraud and risk", "Analyze loan portfolios and credit scores", "Monitor model performance and bias", "Write risk reports for regulators", "Stay current with AI ethics and compliance"],
+          salary: "$110K – $190K", growth: "20% (much faster than avg)", education: "Bachelor's in stats, math, or CS", funFact: "AI can spot fraud patterns up to 100x faster than traditional rule-based systems." },
+        { name: "Crypto product manager", trending: true, skills: ["Public speaking", "Cryptography", "Writing", "User research", "Project management"],
+          description: "Crypto product managers lead the development of crypto exchanges, wallets, and DeFi platforms. They blend tech knowledge with business strategy in one of the fastest-moving industries.",
+          responsibilities: ["Define product vision and roadmap", "Coordinate engineers, designers, and marketers", "Research user needs and competitor products", "Make tradeoffs on features and timelines", "Stay on top of crypto regulations and trends"],
+          salary: "$130K – $250K", growth: "16% (much faster than avg)", education: "Bachelor's plus crypto/blockchain expertise", funFact: "Coinbase and Binance have hired thousands of product managers since 2021's bull run." },
+        { name: "Fintech product manager", trending: false, skills: ["Public speaking", "SQL", "User research", "Project management", "Excel"],
+          description: "Fintech product managers build the financial apps and tools that are replacing traditional banks — think Robinhood, Chime, Venmo, and Stripe. They blend business strategy with technology.",
+          responsibilities: ["Define what features to build and why", "Coordinate engineering and design teams", "Run user research and analyze metrics", "Work with compliance and legal teams", "Launch new products to market"],
+          salary: "$120K – $220K", growth: "14% (faster than avg)", education: "Bachelor's in any field plus 2–3 years experience", funFact: "Stripe was founded by two brothers (Patrick and John Collison) when they were 19 and 21 years old." },
+        { name: "Payments engineer", trending: false, skills: ["JavaScript", "Python", "APIs", "Git", "Cryptography"],
+          description: "Payments engineers build the systems that move money between banks, apps, and merchants. Every Venmo transfer, every Apple Pay tap, every online checkout depends on their work.",
+          responsibilities: ["Build payment processing APIs", "Ensure transaction security and compliance", "Optimize transaction speed and reliability", "Integrate with banks and payment networks", "Prevent fraud and chargebacks"],
+          salary: "$110K – $190K", growth: "13% (faster than avg)", education: "Bachelor's in CS or related field", funFact: "Stripe handles over a billion dollars in transactions per day — payment engineers' code touches it all." },
+        { name: "Algorithmic trader", trending: false, skills: ["Python", "Statistics", "Financial modeling", "SQL", "Machine learning"],
+          description: "Algorithmic traders write code that buys and sells assets automatically based on signals. The job blends finance, math, and software engineering — and successful traders can earn enormous bonuses.",
+          responsibilities: ["Develop and refine trading algorithms", "Monitor live trading systems", "Analyze market data for new opportunities", "Manage trading risk and position sizing", "Compete against other algorithmic traders globally"],
+          salary: "$150K – $400K (with bonus)", growth: "9% (steady)", education: "Bachelor's or Master's in quantitative field", funFact: "Over 70% of US stock trading volume is now executed by algorithms, not humans." },
+        { name: "RegTech specialist", trending: false, skills: ["Writing", "Risk analysis", "Auditing", "Excel", "SQL"],
+          description: "RegTech specialists use technology to help fintech companies comply with complex financial regulations. As governments scramble to regulate crypto and AI, this niche is growing fast.",
+          responsibilities: ["Interpret financial regulations (KYC, AML, etc.)", "Build compliance workflows and tools", "Audit company practices for violations", "Liaise with regulators and lawyers", "Train staff on compliance requirements"],
+          salary: "$90K – $160K", growth: "12% (faster than avg)", education: "Bachelor's in finance, law, or business", funFact: "Financial firms spent over $200 billion on compliance globally in 2024 — RegTech is the biggest cost center." }
+      ]
+    };
+
+    let userSkills = JSON.parse(localStorage.getItem('userSkills')) || [
+      { name: "Python", level: "Intermediate", category: "Technology", source: "Course", date: "2 days ago" },
+      { name: "Public speaking", level: "Beginner", category: "Communication", source: "Project", date: "5 days ago" },
+      { name: "Excel", level: "Advanced", category: "Technology", source: "Course", date: "1 week ago" }
+    ];
+
+    let currentField = "Engineering";
+    let currentCareer = null;
+
+    function showScreen(screenId, clickedNavItem) {
+      const allScreens = document.querySelectorAll('.screen');
+      allScreens.forEach(screen => screen.classList.add('hidden'));
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const allNavItems = document.querySelectorAll('.nav-item');
+      allNavItems.forEach(item => item.classList.remove('active'));
+      if (clickedNavItem) clickedNavItem.classList.add('active');
+
+      window.scrollTo(0, 0);
+    }
+
+    function goToAddScreen() {
+      showScreen('screen-add', document.querySelectorAll('.nav-item')[1]);
+    }
+
+    function selectLevel(c) { document.querySelectorAll('.level-card').forEach(x => x.classList.remove('selected')); c.classList.add('selected'); }
+    function selectTag(c) { document.querySelectorAll('.tag').forEach(x => x.classList.remove('selected')); c.classList.add('selected'); }
+    function selectLearn(c) { document.querySelectorAll('.learn-card').forEach(x => x.classList.remove('selected')); c.classList.add('selected'); }
+
+    function saveSkill() {
+      const name = document.getElementById('skill-input').value.trim();
+      if (name === "") { alert("Please enter a skill name first!"); return; }
+      const level = document.querySelector('.level-card.selected .level-name').textContent;
+      const category = document.querySelector('.tag.selected').textContent;
+      const source = document.querySelector('.learn-card.selected .learn-name').textContent;
+
+      userSkills.unshift({ name, level, category, source, date: "Just now" });
+      localStorage.setItem('userSkills', JSON.stringify(userSkills));
+
+      document.getElementById('skill-input').value = "";
+      renderSkills();
+      renderCareerLists();
+      showScreen('screen-careers', document.querySelectorAll('.nav-item')[2]);
+    }
+
+    function renderSkills() {
+      const list = document.querySelector('#screen-skills .skill-list');
+      const colors = ["purple", "green", "amber"];
+      list.innerHTML = "";
+
+      userSkills.forEach((skill, i) => {
+        const dot = colors[i % colors.length];
+        const badge = skill.level.toLowerCase();
+        list.innerHTML += `
+          <div class="skill-card">
+            <div class="skill-row">
+              <div class="skill-info">
+                <span class="dot ${dot}"></span>
+                <span class="skill-name">${skill.name}</span>
+              </div>
+              <span class="badge ${badge}">${skill.level}</span>
+            </div>
+            <p class="skill-date">Added ${skill.date}</p>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll('#screen-skills .stat-number')[0].textContent = userSkills.length;
+
+      let matchedCareers = 0;
+      for (const field in careersByField) {
+        careersByField[field].forEach(c => {
+          const matches = c.skills.filter(s => userSkills.some(us => us.name.toLowerCase() === s.toLowerCase())).length;
+          if (matches >= 2) matchedCareers++;
+        });
+      }
+      document.querySelectorAll('#screen-skills .stat-number')[1].textContent = matchedCareers;
+    }
+
+    function selectField(fieldName, clickedTab) {
+      currentField = fieldName;
+      currentCareer = null;
+      document.querySelectorAll('.field-tab').forEach(t => t.classList.remove('selected'));
+      clickedTab.classList.add('selected');
+      document.getElementById('all-careers-label').textContent = `All careers in ${fieldName.toLowerCase()}`;
+      document.getElementById('career-detail').classList.add('hidden');
+      renderCareerLists();
+    }
+
+    function renderCareerLists() {
+      const careers = careersByField[currentField];
+      const trending = careers.filter(c => c.trending);
+
+      document.getElementById('trending-careers').innerHTML = trending.map(c => buildCareerCard(c)).join("");
+      document.getElementById('all-careers').innerHTML = careers.map(c => buildCareerCard(c)).join("");
+    }
+
+    function buildCareerCard(career) {
+      const selected = (career.name === currentCareer) ? "selected" : "";
+      const hotTag = career.trending ? `<span class="hot-tag"><span class="hot-flame">🔥</span> Hot</span>` : "";
+      return `
+        <div class="career-card ${selected}" onclick="selectCareer('${career.name}')">
+          <div class="career-stack">
+            <span class="career-name">${career.name}</span>
+            <span class="career-meta">${career.skills.length} core skills</span>
+          </div>
+          <div class="career-right">
+            ${hotTag}
+            <div class="info-circle" onclick="event.stopPropagation(); openCareerModal('${career.name}')">i</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCareer(careerName) {
+      currentCareer = careerName;
+      renderCareerLists();
+      renderCareerMatch();
+      document.getElementById('career-detail').classList.remove('hidden');
+    }
+
+    function renderCareerMatch() {
+      const career = careersByField[currentField].find(c => c.name === currentCareer);
+      if (!career) return;
+
+      const userSkillNames = userSkills.map(s => s.name.toLowerCase());
+      const haveSkills = career.skills.filter(s => userSkillNames.includes(s.toLowerCase()));
+      const needSkills = career.skills.filter(s => !userSkillNames.includes(s.toLowerCase()));
+      const percent = Math.round((haveSkills.length / career.skills.length) * 100);
+
+      document.querySelector('.match-percent').textContent = percent + "%";
+      document.querySelector('.match-detail').textContent = `${haveSkills.length} of ${career.skills.length} core skills matched for ${career.name}`;
+
+      const haveList = document.getElementById('have-skills');
+      const needList = document.getElementById('need-skills');
+
+      haveList.innerHTML = haveSkills.length > 0
+        ? haveSkills.map(s => `<div class="match-row have"><span class="check">✓</span><span class="match-name">${s}</span></div>`).join("")
+        : `<p style="font-size:13px;color:#5a5a70;padding:10px 0;">No matching skills yet — add more on the previous screen!</p>`;
+
+      needList.innerHTML = needSkills.map(s => `<div class="match-row need"><span class="check">+</span><span class="match-name">${s}</span></div>`).join("");
+    }
+
+    function openCareerModal(careerName) {
+      let career;
+      for (const field in careersByField) {
+        const found = careersByField[field].find(c => c.name === careerName);
+        if (found) { career = found; break; }
+      }
+      if (!career) return;
+
+      document.getElementById('modal-title').textContent = career.name;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="modal-stats">
+          <div class="modal-stat-tile">
+            <div class="modal-stat-value">${career.salary}</div>
+            <div class="modal-stat-label">Avg salary (USA)</div>
+          </div>
+          <div class="modal-stat-tile">
+            <div class="modal-stat-value">${career.growth}</div>
+            <div class="modal-stat-label">Job growth</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">What you'll do</div>
+          <div class="modal-section-content">${career.description}</div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">Key responsibilities</div>
+          <ul class="modal-list">
+            ${career.responsibilities.map(r => `<li>${r}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">Education path</div>
+          <div class="modal-section-content">${career.education}</div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">Did you know?</div>
+          <div class="modal-section-content">${career.funFact}</div>
+        </div>
+      `;
+      document.getElementById('career-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('career-modal').classList.add('hidden');
+    }
+
+    function closeModalIfBackdrop(event) {
+      if (event.target.classList.contains('modal-overlay')) closeModal();
+    }
+
+    function resetAllSkills() {
+      if (confirm("Are you sure you want to clear all your skills?")) {
+        localStorage.removeItem('userSkills');
+        location.reload();
+      }
+    }
+
+    renderSkills();
+    renderCareerLists();
+    document.getElementById('career-detail').classList.add('hidden');
+  </script>
+
+</body>
+</html>
